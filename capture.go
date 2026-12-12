@@ -12,23 +12,7 @@ import (
 	pcap "github.com/google/gopacket/pcap"
 )
 
-func Capture() {
-	// Find available network interfaces
-	devices, err := pcap.FindAllDevs()
-	if err != nil {
-		log.Fatal(err)
-	}
-	if len(devices) == 0 {
-		log.Fatal("No network interfaces found")
-	}
-
-	fmt.Println("\nAvailable Network Interfaces:")
-	for i, device := range devices {
-		fmt.Printf("%d. %s\n", i, device.Name)
-	}
-
-	device := getDevice(devices)
-
+func Capture(device string) {
 	fmt.Println("\nCapturing packets on:", device)
 
 	// Open the network interface
@@ -44,7 +28,21 @@ func Capture() {
 	}
 }
 
-func getDevice(devices []pcap.Interface) string {
+func PromptForDevice() string {
+	// Find available network interfaces
+	devices, err := pcap.FindAllDevs()
+	if err != nil {
+		log.Fatal(err)
+	}
+	if len(devices) == 0 {
+		log.Fatal("No network interfaces found")
+	}
+
+	fmt.Println("\nAvailable Network Interfaces:")
+	for i, device := range devices {
+		fmt.Printf("%d. %s\n", i, device.Name)
+	}
+
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Println("Which device would you like to scan?")

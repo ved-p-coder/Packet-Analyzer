@@ -5,5 +5,6 @@ import "fmt"
 func main() {
 	fmt.Println("GO PACKET ANALYZER")
 
-	Capture()
+	device := PromptForDevice()
+	Capture(device)
 }
