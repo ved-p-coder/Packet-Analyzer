@@ -27,7 +27,7 @@ func Capture() {
 		fmt.Printf("%d. %s\n", i, device.Name)
 	}
 
-	device := devices[getDevice()].Name
+	device := getDevice(devices)
 
 	fmt.Println("\nCapturing packets on:", device)
 
@@ -44,18 +44,18 @@ func Capture() {
 	}
 }
 
-func getDevice() int {
+func getDevice(devices []pcap.Interface) string {
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Println("Which device would you like to scan?")
 		if !scanner.Scan() || scanner.Err() != nil {
 			fmt.Println("Error scanning your input.")
 		}
-		
+
 		input := strings.TrimSpace(scanner.Text())
 		val, err := strconv.Atoi(input)
-		if err == nil {
-			return val
+		if err == nil && val >= 0 && val < len(devices) {
+			return devices[val].Name
 		}
 
 		fmt.Println("Invalid input.")
