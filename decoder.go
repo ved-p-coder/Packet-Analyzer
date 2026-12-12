@@ -6,7 +6,7 @@ import (
 	"github.com/google/gopacket"
 )
 
-func decodePacket(packet gopacket.Packet) {
+func Decode(packet gopacket.Packet) {
 	fmt.Println("PACKET")
 
 	// Extract network layer information

@@ -8,7 +8,7 @@ import (
 	"github.com/google/gopacket/pcap"
 )
 
-func startcapture() {
+func Capture() {
 	// Find available network interfaces
 	devices, err := pcap.FindAllDevs()
 	if err != nil {
@@ -41,6 +41,6 @@ func startcapture() {
 	packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
 
 	for packet := range packetSource.Packets() {
-		decodePacket(packet)
+		Decode(packet)
 	}
 }
