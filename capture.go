@@ -24,26 +24,10 @@ func Capture() {
 
 	fmt.Println("\nAvailable Network Interfaces:")
 	for i, device := range devices {
-		fmt.Printf("%d. %s\n", i+1, device.Name)
+		fmt.Printf("%d. %s\n", i, device.Name)
 	}
 
-	var device string
-	scanner := bufio.NewScanner(os.Stdin)
-	for {
-		fmt.Println("Which device would you like to scan?")
-		if !scanner.Scan() || scanner.Err() != nil {
-			fmt.Println("Error scanning your input.")
-		}
-		
-		input := strings.TrimSpace(scanner.Text())
-		val, err := strconv.Atoi(input)
-		if err == nil {
-			device = devices[val].Name
-			break
-		}
-
-		fmt.Println("Invalid input.")
-	}
+	device := devices[getDevice()].Name
 
 	fmt.Println("\nCapturing packets on:", device)
 
@@ -57,5 +41,23 @@ func Capture() {
 	packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
 	for packet := range packetSource.Packets() {
 		Decode(packet)
+	}
+}
+
+func getDevice() int {
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Println("Which device would you like to scan?")
+		if !scanner.Scan() || scanner.Err() != nil {
+			fmt.Println("Error scanning your input.")
+		}
+		
+		input := strings.TrimSpace(scanner.Text())
+		val, err := strconv.Atoi(input)
+		if err == nil {
+			return val
+		}
+
+		fmt.Println("Invalid input.")
 	}
 }
