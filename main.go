@@ -3,7 +3,7 @@ package main
 import "fmt"
 
 func main() {
-   fmt.Println("GO PACKET ANALYZER")
+	fmt.Println("GO PACKET ANALYZER")
 
-   Capture()
+	Capture()
 }
