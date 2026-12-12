@@ -1,8 +1,12 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"log"
+	"os"
+	"strconv"
+	"strings"
 
 	gopacket "github.com/google/gopacket"
 	pcap "github.com/google/gopacket/pcap"
@@ -23,8 +27,23 @@ func Capture() {
 		fmt.Printf("%d. %s\n", i+1, device.Name)
 	}
 
-	// Use the first available interface for now
-	device := devices[0].Name
+	var device string
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Println("Which device would you like to scan?")
+		if !scanner.Scan() || scanner.Err() != nil {
+			fmt.Println("Error scanning your input.")
+		}
+		
+		input := strings.TrimSpace(scanner.Text())
+		val, err := strconv.Atoi(input)
+		if err == nil {
+			device = devices[val].Name
+			break
+		}
+
+		fmt.Println("Invalid input.")
+	}
 
 	fmt.Println("\nCapturing packets on:", device)
 
