@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/google/gopacket"
-	"github.com/google/gopacket/pcap"
+	gopacket "github.com/google/gopacket"
+	pcap "github.com/google/gopacket/pcap"
 )
 
 func Capture() {
@@ -14,12 +14,10 @@ func Capture() {
 	if err != nil {
 		log.Fatal(err)
 	}
-
 	if len(devices) == 0 {
 		log.Fatal("No network interfaces found")
 	}
 
-	// Display available interfaces
 	fmt.Println("\nAvailable Network Interfaces:")
 	for i, device := range devices {
 		fmt.Printf("%d. %s\n", i+1, device.Name)
@@ -37,9 +35,7 @@ func Capture() {
 	}
 	defer handle.Close()
 
-	// Start reading packets
 	packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
-
 	for packet := range packetSource.Packets() {
 		Decode(packet)
 	}

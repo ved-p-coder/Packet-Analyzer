@@ -3,20 +3,18 @@ package main
 import (
 	"fmt"
 
-	"github.com/google/gopacket"
+	gopacket "github.com/google/gopacket"
 )
 
 func Decode(packet gopacket.Packet) {
-	fmt.Println("PACKET")
+	fmt.Println()
 
-	// Extract network layer information
 	networkLayer := packet.NetworkLayer()
 	if networkLayer != nil {
 		fmt.Println("Source IP:", networkLayer.NetworkFlow().Src())
 		fmt.Println("Destination IP:", networkLayer.NetworkFlow().Dst())
 	}
 
-	// Extract transport layer information
 	transportLayer := packet.TransportLayer()
 	if transportLayer != nil {
 		fmt.Println("Protocol:", transportLayer.LayerType())
