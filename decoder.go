@@ -6,6 +6,15 @@ import (
 	gopacket "github.com/google/gopacket"
 )
 
+type PacketInfo struct {
+	SourceIP        gopacket.Endpoint
+	DestinationIP   gopacket.Endpoint
+	SourcePort      gopacket.Endpoint
+	DestinationPort gopacket.Endpoint
+	Protocol        gopacket.LayerType
+	Size            int
+}
+
 func Decode(packet gopacket.Packet) {
 	fmt.Println()
 
