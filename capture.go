@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"log"
 	"os"
 	"strconv"
 	"strings"
@@ -12,30 +11,33 @@ import (
 	pcap "github.com/google/gopacket/pcap"
 )
 
-func Capture(device string) {
+func Capture(device string) error {
 	fmt.Println("\nCapturing packets on:", device)
 
 	// Open the network interface
 	handle, err := pcap.OpenLive(device, 1600, true, pcap.BlockForever)
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
 	defer handle.Close()
 
 	packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
 	for packet := range packetSource.Packets() {
-		Decode(packet)
+		info := Decode(packet)
+		PrintPacktet(info)
 	}
+
+	return nil
 }
 
-func PromptForDevice() string {
+func PromptForDevice() (string, error) {
 	// Find available network interfaces
 	devices, err := pcap.FindAllDevs()
 	if err != nil {
-		log.Fatal(err)
+		return "", err
 	}
 	if len(devices) == 0 {
-		log.Fatal("No network interfaces found")
+		return "", err
 	}
 
 	fmt.Println("\nAvailable Network Interfaces:")
@@ -47,13 +49,13 @@ func PromptForDevice() string {
 	for {
 		fmt.Println("Which device would you like to scan?")
 		if !scanner.Scan() || scanner.Err() != nil {
-			fmt.Println("Error scanning your input.")
+			fmt.Println("Error scanning your input, please try again.")
 		}
 
 		input := strings.TrimSpace(scanner.Text())
 		val, err := strconv.Atoi(input)
 		if err == nil && val >= 0 && val < len(devices) {
-			return devices[val].Name
+			return devices[val].Name, nil
 		}
 
 		fmt.Println("Invalid input.")
