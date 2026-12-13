@@ -35,3 +35,13 @@ func Decode(packet gopacket.Packet) PacketInfo {
 
 	return info
 }
+
+func PrintPacktet(info PacketInfo) {
+    fmt.Println()
+    fmt.Println("Source IP:", info.SourceIP)
+    fmt.Println("Destination IP:", info.DestinationIP)
+    fmt.Println("Protocol:", info.Protocol)
+    fmt.Println("Source Port:", info.SourcePort)
+    fmt.Println("Destination Port:", info.DestinationPort)
+    fmt.Println("Packet Size:", info.Size, "bytes")
+}
