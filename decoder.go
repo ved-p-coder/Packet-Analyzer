@@ -15,21 +15,23 @@ type PacketInfo struct {
 	Size            int
 }
 
-func Decode(packet gopacket.Packet) {
-	fmt.Println()
+func Decode(packet gopacket.Packet) PacketInfo {
+	info := PacketInfo{}
 
 	networkLayer := packet.NetworkLayer()
 	if networkLayer != nil {
-		fmt.Println("Source IP:", networkLayer.NetworkFlow().Src())
-		fmt.Println("Destination IP:", networkLayer.NetworkFlow().Dst())
+		info.SourceIP = networkLayer.NetworkFlow().Src()
+		info.DestinationIP = networkLayer.NetworkFlow().Dst()
 	}
 
 	transportLayer := packet.TransportLayer()
 	if transportLayer != nil {
-		fmt.Println("Protocol:", transportLayer.LayerType())
-		fmt.Println("Source Port:", transportLayer.TransportFlow().Src())
-		fmt.Println("Destination Port:", transportLayer.TransportFlow().Dst())
+		info.Protocol = transportLayer.LayerType()
+		info.SourcePort = transportLayer.TransportFlow().Src()
+		info.DestinationPort = transportLayer.TransportFlow().Dst()
 	}
 
-	fmt.Println("Packet Size:", len(packet.Data()), "bytes")
+	info.Size = len(packet.Data())
+
+	return info
 }
