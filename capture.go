@@ -24,20 +24,19 @@ func Capture(device string) error {
 	packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
 	for packet := range packetSource.Packets() {
 		info := Decode(packet)
-		PrintPacktet(info)
+		PrintPacket(info)
 	}
 
 	return nil
 }
 
 func PromptForDevice() (string, error) {
-	// Find available network interfaces
 	devices, err := pcap.FindAllDevs()
 	if err != nil {
 		return "", err
 	}
 	if len(devices) == 0 {
-		return "", err
+		return "", ErrNoNetworkInterface
 	}
 
 	fmt.Println("\nAvailable Network Interfaces:")
@@ -49,7 +48,7 @@ func PromptForDevice() (string, error) {
 	for {
 		fmt.Println("Which device would you like to scan?")
 		if !scanner.Scan() || scanner.Err() != nil {
-			fmt.Println("Error scanning your input, please try again.")
+			fmt.Println("Failed to scan your input, please try again.")
 		}
 
 		input := strings.TrimSpace(scanner.Text())

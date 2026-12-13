@@ -36,7 +36,7 @@ func Decode(packet gopacket.Packet) PacketInfo {
 	return info
 }
 
-func PrintPacktet(info PacketInfo) {
+func PrintPacket(info PacketInfo) {
     fmt.Println()
     fmt.Println("Source IP:", info.SourceIP)
     fmt.Println("Destination IP:", info.DestinationIP)
