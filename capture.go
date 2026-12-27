@@ -13,8 +13,8 @@ import (
 )
 
 func Capture(ctx context.Context, device string) error {
-    fmt.Println("\nCapturing packets on:", device)
-    fmt.Println("Press CTRL+C to stop capturing.")
+    fmt.Println("Capturing packets on:", device)
+    fmt.Println("Press CTRL+C to stop capturing")
 
     handle, err := pcap.OpenLive(device, 1600, true, pcap.BlockForever)
     if err != nil {
