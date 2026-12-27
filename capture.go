@@ -1,33 +1,45 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
+    "bufio"
+    "context"
+    "fmt"
+    "os"
+    "strconv"
+    "strings"
 
-	gopacket "github.com/google/gopacket"
-	pcap "github.com/google/gopacket/pcap"
+    "github.com/google/gopacket"
+    "github.com/google/gopacket/pcap"
 )
 
-func Capture(device string) error {
-	fmt.Println("\nCapturing packets on:", device)
+func Capture(ctx context.Context, device string) error {
+    fmt.Println("\nCapturing packets on:", device)
+    fmt.Println("Press CTRL+C to stop capturing.")
 
-	// Open the network interface
-	handle, err := pcap.OpenLive(device, 1600, true, pcap.BlockForever)
-	if err != nil {
-		return err
-	}
-	defer handle.Close()
+    handle, err := pcap.OpenLive(device, 1600, true, pcap.BlockForever)
+    if err != nil {
+        return err
+    }
+    defer handle.Close()
 
-	packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
-	for packet := range packetSource.Packets() {
-		info := Decode(packet)
-		PrintPacket(info)
-	}
+    packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
 
-	return nil
+    // Initialize packet statistics
+    stats := NewPacketStatistics()
+
+    for packet := range packetSource.PacketsCtx(ctx) {
+        info := Decode(packet)
+
+        // Record packet information
+        stats.Record(info)
+
+        PrintPacket(info)
+    }
+
+    // Display statistics after capture ends
+    stats.PrintSummary()
+
+    return nil
 }
 
 func PromptForDevice() (string, error) {
